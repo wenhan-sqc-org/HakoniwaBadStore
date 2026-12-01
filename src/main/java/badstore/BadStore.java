@@ -1222,6 +1222,7 @@ public class BadStore extends CGI {
                                         connection.close();
                                 }
                         } catch (SQLException ignore) {
+                                // Closing the connection is best-effort cleanup; a failure here is not actionable.
                         }
                 }
         }
@@ -2144,6 +2145,7 @@ public class BadStore extends CGI {
                                         connection.close();
                                 }
                         } catch (SQLException ignore) {
+                                // Closing the connection is best-effort cleanup; a failure here is not actionable.
                         }
                 }
         }
@@ -2311,6 +2313,9 @@ public class BadStore extends CGI {
         }
 
         private String md5Hex(String input) {
+                if (input == null) {
+                        return null;
+                }
                 try {
                         MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
                         byte[] digest = sha256.digest(input.getBytes());

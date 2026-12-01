@@ -428,7 +428,7 @@ public class CGI {
         
         static String url_encode(String str) {
                 try {
-                        return URLEncoder.encode(str, UTF_8).replaceAll("\\+", "%20").replaceAll("\\*", "%2A");
+                        return URLEncoder.encode(str, UTF_8).replace("+", "%20").replace("*", "%2A");
                 }catch(Exception e) {
                         throw new RuntimeException(e);
                 }
