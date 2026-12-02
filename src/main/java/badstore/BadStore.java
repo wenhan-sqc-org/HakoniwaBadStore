@@ -1146,12 +1146,14 @@ public class BadStore extends CGI {
                                                 itemsStatement.close();
                                         }
                                 } catch (SQLException ignore) {
+                                        // ignore: best-effort cleanup, nothing to do if closing fails
                                 }
                                 try {
                                         if (statement != null) {
                                                 statement.close();
                                         }
                                 } catch (SQLException ignore) {
+                                        // ignore: best-effort cleanup, nothing to do if closing fails
                                 }
                                 try {
                                         if (connection != null) {
