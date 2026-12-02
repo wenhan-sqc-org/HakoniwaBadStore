@@ -12,35 +12,39 @@ import io.vertx.ext.web.RoutingContext;
 
 @SuppressWarnings("serial")
 public class LogTable extends JTable implements Handler<RoutingContext> {
-	DefaultTableModel model;
-	final String[] columns = new String[] { "Time", "Method", "URL", "Status", "Length" };
+        DefaultTableModel model;
+        final String[] columns = new String[] { "Time", "Method", "URL", "Status", "Length" };
+        static final int MAX_ROWS = 1000;
 
 
-	public LogTable() {
-		model = new DefaultTableModel(columns, 0) {
-		    @Override
-		    public boolean isCellEditable(int row, int column) {
-		       return false;
-		    }
-		};
+        public LogTable() {
+                model = new DefaultTableModel(columns, 0) {
+                    @Override
+                    public boolean isCellEditable(int row, int column) {
+                       return false;
+                    }
+                };
 
-		setModel(model);
-	}
+                setModel(model);
+        }
 
-	@Override
-	public void handle(RoutingContext context) {
-		HttpServerRequest request = context.request();
-		HttpServerResponse response = context.response();
-		
-		response.endHandler(v -> {
-			model.addRow(new String[]{
-				new Date().toString(),
-				request.method().toString(),
-				request.path(),
-				Integer.toString(response.getStatusCode()),
-				Long.toString(response.bytesWritten()),
-			});
-		});
-		context.next();
-	}
+        @Override
+        public void handle(RoutingContext context) {
+                HttpServerRequest request = context.request();
+                HttpServerResponse response = context.response();
+                
+                response.endHandler(v -> {
+                        model.addRow(new String[]{
+                                new Date().toString(),
+                                request.method().toString(),
+                                request.path(),
+                                Integer.toString(response.getStatusCode()),
+                                Long.toString(response.bytesWritten()),
+                        });
+                        while (model.getRowCount() > MAX_ROWS) {
+                                model.removeRow(0);
+                        }
+                });
+                context.next();
+        }
 }
