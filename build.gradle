@@ -8,8 +8,8 @@ repositories {
 
 dependencies {
     implementation group: 'net.portswigger.burp.extender', name: 'burp-extender-api', version: '2.3'
-    implementation group: 'io.vertx', name: 'vertx-web', version: '3.9.13'
-    implementation group: 'org.xerial', name: 'sqlite-jdbc', version: '3.34.0'
+    implementation group: 'io.vertx', name: 'vertx-web', version: '4.5.35'
+    implementation group: 'org.xerial', name: 'sqlite-jdbc', version: '3.41.2.2'
     implementation group: 'commons-codec', name: 'commons-codec', version: '1.11'
 }
 
